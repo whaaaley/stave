@@ -14,6 +14,10 @@ Drawn by a script here and by hand there, such charts look different, and an old
 Yardstick keeps the numbers in one file, `charts.json`, and draws every chart from it, all with one look.
 When a number changes, you change it there. A check fails while a picture still shows the old one.
 
+<img src="assets/example.svg" width="100%" alt="Time to compare 1,000 files: parity 25 ms, diffutils 11 ms, copier 1,760 ms">
+
+This one shows how long [parity](https://github.com/whaaaley/parity) takes, beside two tools that do a similar job.
+
 ## Quick start
 
 ### Install
@@ -178,6 +182,7 @@ CLAUDE.md           links to this README, for Claude Code
 countersign.toml    the checks and hooks only the maintainer may approve changes to
 .gitattributes      checks every text file out with LF line endings, on every platform
 assets/
+  example.svg       the chart at the top
   results-size.svg  the lines-of-code chart above
 scripts/
   check             runs the lint, test and rule checks
