@@ -22,7 +22,8 @@ test() {
   # Every process a test starts inherits this mark, so one that still has it 5 seconds after the tests is one a test left running.
   export test_run="$$-$(date +%s)"
   go test ./...
-  [ -d /proc/self ] || return 0
+  # Linux alone keeps the marks a process started with; on Windows this script would find itself.
+  [ "$(uname)" = Linux ] || return 0
   local left tries
   for tries in 1 2 3 4 5 6; do
     left=$(env -u test_run grep -lsz "^test_run=$test_run\$" /proc/[0-9]*/environ || true)

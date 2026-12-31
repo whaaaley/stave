@@ -7,8 +7,8 @@ verdict = "project"
 behavior = "which shared rule files the project holds"
 [files.".canon/scripts.toml"]
 
-[[files.".canon/scripts.toml".6b6a3a09e28e]]
-why = "No script here ends in .sh, since stave draws the chart that loc.sh draws in motto."
+[[files.".canon/scripts.toml".3d0798663095]]
+why = "No script here ends in .sh."
 verdict = "project"
 behavior = "which files the shell rule reads"
 [files.".github/workflows/check.yaml"]
@@ -36,18 +36,12 @@ verdict = "project"
 behavior = "which released version of the tool checks or releases the project"
 [files."scripts/check"]
 
-[[files."scripts/check".526761861830]]
-why = "Stave counts the lines and checks its own chart, and motto takes that over once its chart comes from stave."
-verdict = "project"
-behavior = "which program checks the size chart"
-
 [[files."scripts/check".5eddac31e7ff]]
 why = "The comment names the project the checks belong to."
 verdict = "project"
 behavior = "none, the comment names this project"
-[files."scripts/loc.sh"]
 
-[[files."scripts/loc.sh".file]]
-why = "Stave counts the lines and draws its own chart, and motto takes that over once its chart comes from stave."
+[[files."scripts/check".85819f54e74c]]
+why = "Stave counts the lines and checks its own chart, and motto takes that over once its chart comes from stave."
 verdict = "project"
-behavior = "which program draws the size chart"
+behavior = "which program checks the size chart"
