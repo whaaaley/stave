@@ -8,9 +8,9 @@ import (
 
 // A module with the attributes before it. It stands there or, behind a semicolon, in a file of its own.
 var (
-	module    = regexp.MustCompile(`(?m)^[ \t]*((?:#\[[^\n]*\][ \t\r]*\n\s*)*)(?:pub(?:\([^)\n]*\))? )?mod (\w+)[ \t]*([;{])`)
-	forTests  = regexp.MustCompile(`(?m)^[ \t]*#\[cfg\(test\)\]`)
-	pathGiven = regexp.MustCompile(`(?m)^[ \t]*#\[path\s*=\s*"([^"]+)"\]`)
+	module    = regexp.MustCompile(`((?:#\[(?:[^\[\]]|\[[^\[\]]*\])*\]\s*)*)\b(?:pub\s*(?:\([^)]*\)\s*)?\s)?\s*mod\s+(\w+)\s*([;{])`)
+	forTests  = regexp.MustCompile(`#\[\s*cfg\(\s*test\s*\)\s*\]`)
+	pathGiven = regexp.MustCompile(`#\[\s*path\s*=\s*"([^"]+)"\s*\]`)
 )
 
 // source is one Rust file. Its code is the body with a space for each letter of a comment, a text or a character, so what stands there is no code, and each place is the same in both.
@@ -22,21 +22,31 @@ type declared struct {
 	test           bool
 }
 
-// modules gives those a file declares, whose own modules lie in the folder.
-func (s source) modules(file, folder string) []declared {
+// modules gives those declared between two places of the file, also inside of others. Their files lie in the folder, and a path of their own begins at base.
+func (s source) modules(from, to int, base, folder string, test bool) []declared {
 	var found []declared
-	for _, at := range module.FindAllSubmatchIndex(s.code, -1) {
-		if s.code[at[6]] == '{' {
+	for from < to {
+		at := module.FindSubmatchIndex(s.code[from:to])
+		if at == nil {
+			break
+		}
+		attributes, name := s.body[from+at[2]:from+at[3]], string(s.body[from+at[4]:from+at[5]])
+		one := declared{test: test || forTests.Match(s.code[from+at[2]:from+at[3]])}
+		below, given := path.Join(folder, name), pathGiven.FindSubmatch(attributes)
+		if given != nil {
+			below = path.Join(base, string(given[1]))
+		}
+		inline := s.code[from+at[6]] == '{'
+		from += at[1]
+		if inline {
+			end := from + afterBlock(s.code[from:to])
+			found = append(found, s.modules(from, end, below, below, one.test)...)
+			from = end
 			continue
 		}
-		attributes := s.body[at[2]:at[3]]
-		one := declared{test: forTests.Match(s.code[at[2]:at[3]])}
-		if given := pathGiven.FindSubmatch(attributes); given != nil {
-			target := path.Join(path.Dir(file), string(given[1]))
-			one.files, one.folders = []string{target}, []string{path.Dir(target)}
-		} else {
-			below := path.Join(folder, string(s.body[at[4]:at[5]]))
-			one.files, one.folders = []string{below + ".rs", below + "/mod.rs"}, []string{below, below}
+		one.files, one.folders = []string{below + ".rs", below + "/mod.rs"}, []string{below, below}
+		if given != nil {
+			one.files, one.folders = []string{below}, []string{path.Dir(below)}
 		}
 		found = append(found, one)
 	}
@@ -56,7 +66,7 @@ func testModules(sources map[string]source) map[string]bool {
 	tests := map[string]bool{}
 	var follow func(file, folder string, all, are bool)
 	follow = func(file, folder string, all, are bool) {
-		for _, one := range sources[file].modules(file, folder) {
+		for _, one := range sources[file].modules(0, len(sources[file].code), path.Dir(file), folder, false) {
 			if !all && one.test != are {
 				continue
 			}

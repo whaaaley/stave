@@ -17,6 +17,13 @@ func TestLinesFollowsRustsModules(t *testing.T) {
 		"a path of its own":                      {map[string]string{"src/lib.rs": mark + "#[path = \"support.rs\"]\nmod checks;\n", "src/support.rs": one + one, "src/checks.rs": one}, 4},
 		"a path from a file with a folder":       {map[string]string{"src/a.rs": mark + "#[path = \"b/support.rs\"]\nmod checks;\n", "src/b/support.rs": "mod part;\n", "src/b/part.rs": one}, 3},
 		"a module of a test module":              {map[string]string{"src/lib.rs": mark + "mod checks;\n", "src/checks.rs": "mod part;\n", "src/checks/part.rs": one, "src/checks/other.rs": one}, 3},
+		"a module inside another":                {map[string]string{"src/lib.rs": "mod feature {\n" + mark + "mod checks;\n}\n", "src/feature/checks.rs": one, "src/checks.rs": one + one}, 6},
+		"a module inside another of a file":      {map[string]string{"src/a.rs": "mod feature {\n" + mark + "mod checks;\n}\n", "src/a/feature/checks/mod.rs": one}, 4},
+		"a path inside another module":           {map[string]string{"src/lib.rs": "mod feature {\n" + mark + "#[path = \"c.rs\"]\nmod checks;\n}\n", "src/feature/c.rs": one, "src/c.rs": one}, 6},
+		"a folder given to an inline module":     {map[string]string{"src/lib.rs": "#[path = \"other\"]\nmod feature {\n" + mark + "mod checks;\n}\n", "src/other/checks.rs": one}, 5},
+		"all on one line":                        {map[string]string{"src/lib.rs": "#[cfg(test)] mod checks { fn helper() {} }\n#[cfg( test )] #[allow(unused)] pub(crate) mod more;\nfn a() {}\n", "src/more.rs": one}, 2},
+		"a test module inside another":           {map[string]string{"src/lib.rs": "mod feature {\n  fn a() {}\n  #[cfg(test)]\n  mod checks {\n    fn b() {}\n  }\n}\n"}, 3},
+		"a brace on the next line":               {map[string]string{"src/lib.rs": mark + "mod checks\n{\n  fn b() {}\n}\n"}, 0},
 		"a module for tests and for the program": {map[string]string{"src/lib.rs": mark + "mod a;\n#[cfg(not(test))]\nmod a;\n", "src/a.rs": "mod b;\n", "src/a/b.rs": one}, 6},
 	} {
 		t.Run(name, func(t *testing.T) {
