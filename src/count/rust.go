@@ -3,6 +3,7 @@ package count
 import (
 	"path"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -20,6 +21,13 @@ type source struct{ body, code []byte }
 type declared struct {
 	files, folders []string
 	test           bool
+}
+
+func (d declared) in(sources map[string]source) bool {
+	return slices.ContainsFunc(d.files, func(file string) bool {
+		_, there := sources[file]
+		return there
+	})
 }
 
 // modules gives those declared between two places of the file, also inside of others. Their files lie in the folder, and a path of their own begins at base.
@@ -53,37 +61,59 @@ func (s source) modules(from, to int, base, folder string, test bool) []declared
 	return found
 }
 
-func ownFolder(file string) string {
-	folder := path.Dir(file)
-	if own := strings.TrimSuffix(path.Base(file), ".rs"); own != "main" && own != "lib" && own != "mod" {
-		folder = path.Join(folder, own)
+// program finds the files that Cargo starts a program from without being told, by where they lie.
+var program = regexp.MustCompile(`(^|/)(src/bin|examples|benches)/[^/]+\.rs$|(^|/)build\.rs$`)
+
+// ownFolders gives where a file's modules may lie, the likelier first: beside it when a program or a folder begins with it, or else in a folder of its name. Cargo.toml can name any file as a program, so neither is certain.
+func ownFolders(file string) []string {
+	beside, name := path.Dir(file), strings.TrimSuffix(path.Base(file), ".rs")
+	if name == "main" || name == "lib" || name == "mod" {
+		return []string{beside}
 	}
-	return folder
+	if program.MatchString(file) {
+		return []string{beside, path.Join(beside, name)}
+	}
+	return []string{path.Join(beside, name), beside}
 }
 
 // testModules gives the files that only tests reach: those behind #[cfg(test)], and the modules these declare. One the program declares too is no test.
 func testModules(sources map[string]source) map[string]bool {
 	tests := map[string]bool{}
-	var follow func(file, folder string, all, are bool)
-	follow = func(file, folder string, all, are bool) {
-		for _, one := range sources[file].modules(0, len(sources[file].code), path.Dir(file), folder, false) {
+	// declares gives what a file declares, each module from the first of the folders that has it.
+	declares := func(file string, folders []string) []declared {
+		var all []declared
+		for _, folder := range folders {
+			for at, one := range sources[file].modules(0, len(sources[file].code), path.Dir(file), folder, false) {
+				if at == len(all) {
+					all = append(all, one)
+				}
+				if !all[at].in(sources) {
+					all[at] = one
+				}
+			}
+		}
+		return all
+	}
+	var follow func(file string, folders []string, all, are bool)
+	follow = func(file string, folders []string, all, are bool) {
+		for _, one := range declares(file, folders) {
 			if !all && one.test != are {
 				continue
 			}
 			for at, target := range one.files {
 				if _, there := sources[target]; there && tests[target] != are {
 					tests[target] = are
-					follow(target, one.folders[at], are, are)
+					follow(target, one.folders[at:at+1], are, are)
 				}
 			}
 		}
 	}
 	for file := range sources {
-		follow(file, ownFolder(file), false, true)
+		follow(file, ownFolders(file), false, true)
 	}
 	for file := range sources {
 		if !tests[file] {
-			follow(file, ownFolder(file), false, false)
+			follow(file, ownFolders(file), false, false)
 		}
 	}
 	return tests
