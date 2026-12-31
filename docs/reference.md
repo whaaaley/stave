@@ -131,7 +131,7 @@ Stave doesn't read `Cargo.toml`. When that names an unusual file as a program, s
 
 The bars of the project are blue and all others gray, on a white page and on a dark one. The name stands at the left, the value at the right.
 
-The longest bar of a group fills its room, and the others follow. Each group has a scale of its own.
+Both ends of a bar are round. The longest bar of a group fills its room, and the others follow. Each group has a scale of its own.
 
 The text is 13 px on every screen, and only the bars get shorter on a narrow one. For that, show the picture at the width of the page:
 

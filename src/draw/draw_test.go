@@ -95,7 +95,7 @@ func TestSVGGivesEachGroupItsHeadingAndScale(t *testing.T) {
 	}})
 	wellFormed(t, svg)
 	has(t, svg, ">1,000 files<", ">10,000 files<", "Time: 1,000 files: a 10 ms, b 20 ms; 10,000 files: a 100 ms, b 200 ms")
-	if strings.Count(svg, `width="100.000%"`) != 2 || strings.Count(svg, `width="50.000%"`) != 2 {
+	if strings.Count(svg, `calc(100.000%`) != 2 || strings.Count(svg, `calc(50.000%`) != 2 {
 		t.Error("each group's longest bar fills its room\n" + svg)
 	}
 }
@@ -103,4 +103,12 @@ func TestSVGGivesEachGroupItsHeadingAndScale(t *testing.T) {
 func TestSVGEscapesText(t *testing.T) {
 	svg := SVG(charts.Chart{Title: `a < b & "c"`, Rows: []charts.Row{ours(row("<x>", "", 1))}})
 	wellFormed(t, svg)
+}
+
+func TestSVGRoundsBothEndsOfABar(t *testing.T) {
+	svg := SVG(charts.Chart{Unit: "ms", Rows: []charts.Row{ours(row("parity", "", 25)), row("copier", "", 100)}})
+	if strings.Contains(svg, `<rect x="-`) || strings.Count(svg, "<svg") != 1 {
+		t.Error("an edge cuts off the left end of a bar\n" + svg)
+	}
+	has(t, svg, `<rect x="57"`, `rx="3"`, `style="width:calc(25.000% - 28.50px)"`, `style="width:calc(100.000% - 114.00px)"`)
 }

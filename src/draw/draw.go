@@ -45,8 +45,8 @@ func SVG(chart charts.Chart) string {
 			fmt.Fprintf(&texts, "<text x=\"0\" y=\"%d\" class=\"label\">%s</text>\n", y, escape(row.Label()))
 			fmt.Fprintf(&texts, "<text x=\"100%%\" y=\"%d\" text-anchor=\"end\" class=\"value\">%s</text>\n", y, value)
 			if share := *row.Value / most; share > 0 {
-				// The bars stand in a picture of their own that is as wide as the page and begins behind the names. A bar that is moved left by its share of both columns ends where it should, and the edge cuts off what stands out.
-				fmt.Fprintf(&bars, "<rect x=\"%.2f\" y=\"%d\" width=\"%.3f%%\" height=\"%d\" rx=\"3\" class=\"%s\"/>\n", -share*float64(left+right), y-bar+3, share*100, bar, class(row))
+				// The bar's room is the page without both columns, and the bar takes its share of it.
+				fmt.Fprintf(&bars, "<rect x=\"%d\" y=\"%d\" height=\"%d\" rx=\"3\" class=\"%s\" style=\"width:calc(%.3f%% - %.2fpx)\"/>\n", left, y-bar+3, bar, class(row), share*100, share*float64(left+right))
 			}
 			if i > 0 {
 				label.WriteString(", ")
@@ -55,8 +55,8 @@ func SVG(chart charts.Chart) string {
 		}
 	}
 	height := y + 6
-	return fmt.Sprintf("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%%\" height=\"%d\" role=\"img\" aria-label=\"%s\">\n%s\n<text x=\"0\" y=\"16\" class=\"title\">%s</text>\n%s<svg x=\"%d\" y=\"0\" width=\"100%%\" height=\"%d\">\n%s</svg>\n</svg>\n",
-		height, escape(chart.Title+": "+label.String()), style, escape(chart.Title), texts.String(), left, height, bars.String())
+	return fmt.Sprintf("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%%\" height=\"%d\" role=\"img\" aria-label=\"%s\">\n%s\n<text x=\"0\" y=\"16\" class=\"title\">%s</text>\n%s%s</svg>\n",
+		height, escape(chart.Title+": "+label.String()), style, escape(chart.Title), texts.String(), bars.String())
 }
 
 // columns gives the room for the names at the left and for the values at the right, the same for all groups.

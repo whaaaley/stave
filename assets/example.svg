@@ -7,9 +7,7 @@
 <text x="100%" y="66" text-anchor="end" class="value">11 ms</text>
 <text x="0" y="88" class="label">copier 9.19.1</text>
 <text x="100%" y="88" text-anchor="end" class="value">1,760 ms</text>
-<svg x="117" y="0" width="100%" height="94">
-<rect x="-2.72" y="33" width="1.441%" height="14" rx="3" class="ours"/>
-<rect x="-1.23" y="55" width="0.648%" height="14" rx="3" class="theirs"/>
-<rect x="-189.00" y="77" width="100.000%" height="14" rx="3" class="theirs"/>
-</svg>
+<rect x="117" y="33" height="14" rx="3" class="ours" style="width:calc(1.441% - 2.72px)"/>
+<rect x="117" y="55" height="14" rx="3" class="theirs" style="width:calc(0.648% - 1.23px)"/>
+<rect x="117" y="77" height="14" rx="3" class="theirs" style="width:calc(100.000% - 189.00px)"/>
 </svg>
