@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "charts": [
+    {
+      "file": "assets/results-size.svg",
+      "title": "Lines of code",
+      "unit": "lines",
+      "date": "2026-12-30",
+      "rows": [
+        {"name": "yardstick", "value": 1042, "ours": true, "count": {"files": ["*.go"]}}
+      ]
+    }
+  ]
+}

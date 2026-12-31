@@ -3,6 +3,9 @@ package cli
 import (
 	"fmt"
 	"io"
+	"slices"
+
+	"github.com/whaaaley/yardstick/src/charts"
 )
 
 const page = `NAME
@@ -56,11 +59,12 @@ FILES
 // failure is a reason for no answer, and what to do about it.
 type failure struct{ reason, next string }
 
+// Run answers one command line. It exits 1 only where check finds an old picture.
 func Run(args []string, stdout, stderr io.Writer) int {
-	text, problem := answer(args)
+	text, code, problem := answer(args)
 	if problem != nil {
 		fmt.Fprintf(stderr, "yardstick: %s\nnext: %s\n", problem.reason, problem.next)
-		return 2
+		return code
 	}
 	if _, err := io.WriteString(stdout, text); err != nil {
 		fmt.Fprintf(stderr, "yardstick: can't print the answer: %v\nnext: run it again, and read all it prints\n", err)
@@ -69,14 +73,29 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	return 0
 }
 
-func answer(args []string) (string, *failure) {
+func answer(args []string) (text string, code int, problem *failure) {
 	switch {
 	case len(args) == 0:
-		return "", &failure{"no command is given", "run yardstick draw, or yardstick help for all it does"}
+		return "", 2, &failure{"no command is given", "run yardstick draw, or yardstick help for all it does"}
 	case len(args) == 1 && (args[0] == "help" || args[0] == "--help"):
-		return page, nil
+		return page, 0, nil
 	case len(args) == 1 && (args[0] == "--version" || args[0] == "-v"):
-		return "yardstick " + version() + "\n", nil
+		return "yardstick " + version() + "\n", 0, nil
+	case len(args) == 1 && args[0] == "draw":
+		text, problem = change(func(charts.File) *failure { return nil })
+		return text, 2, problem
+	case len(args) == 1 && args[0] == "count":
+		text, problem = change(count)
+		return text, 2, problem
+	case len(args) == 1 && args[0] == "check":
+		return check()
+	case len(args) == 4 && args[0] == "read":
+		text, problem = change(func(file charts.File) *failure { return fill(file, args[1], args[2], args[3]) })
+		return text, 2, problem
+	case args[0] == "read":
+		return "", 2, &failure{"read takes a chart, a tool and a file", "run yardstick read <chart> hyperfine|benchstat|time <file>"}
+	case slices.Contains([]string{"draw", "check", "count", "help", "--help", "--version", "-v"}, args[0]):
+		return "", 2, &failure{fmt.Sprintf("%s takes nothing after it, but got %q", args[0], args[1]), "run yardstick " + args[0]}
 	}
-	return "", &failure{fmt.Sprintf("%q is no command", args[0]), "run yardstick draw, or yardstick help for all it does"}
+	return "", 2, &failure{fmt.Sprintf("%q is no command", args[0]), "run yardstick draw, or yardstick help for all it does"}
 }

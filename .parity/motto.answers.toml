@@ -57,7 +57,7 @@ verdict = "project"
 behavior = "which released version of the tool checks or releases the project"
 [files."scripts/check"]
 
-[[files."scripts/check".2eec057fbd0f]]
+[[files."scripts/check".526761861830]]
 why = "Yardstick counts the lines and checks its own chart, and motto takes that over once its chart comes from yardstick."
 verdict = "project"
 behavior = "which program checks the size chart"

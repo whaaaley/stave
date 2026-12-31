@@ -31,7 +31,7 @@ type Row struct {
 	Value    *float64 `json:"value"`
 	Low      *float64 `json:"low,omitempty"`
 	High     *float64 `json:"high,omitempty"`
-	Ours     bool     `json:"ours,omitempty"`
+	Ours     bool     `json:"ours,omitzero"`
 	Measured string   `json:"measured,omitempty"`
 	Count    *Count   `json:"count,omitempty"`
 }
@@ -40,4 +40,31 @@ type Row struct {
 type Count struct {
 	Files      []string `json:"files"`
 	Repository string   `json:"repository,omitempty"`
+}
+
+// Sets gives the chart's groups, or its rows as one group without a title.
+func (c Chart) Sets() []Group {
+	if c.Groups != nil {
+		return c.Groups
+	}
+	return []Group{{Rows: c.Rows}}
+}
+
+// All gives each row of the chart, to read or to change.
+func (c Chart) All() []*Row {
+	var all []*Row
+	for _, set := range c.Sets() {
+		for at := range set.Rows {
+			all = append(all, &set.Rows[at])
+		}
+	}
+	return all
+}
+
+// Label is what stands at the left of the row's bar.
+func (r Row) Label() string {
+	if r.Version == "" {
+		return r.Name
+	}
+	return r.Name + " " + r.Version
 }

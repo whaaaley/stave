@@ -15,8 +15,8 @@
       "date": "2026-12-30",
       "computer": "Core i7-8700K, linux amd64",
       "rows": [
-        { "name": "parity", "version": "v0.3.50", "value": 25.362, "low": 23.873, "high": 33.091, "ours": true },
-        { "name": "diffutils", "version": "3.10", "value": 11.41, "low": 11.007, "high": 15.448 }
+        {"name": "parity", "version": "v0.3.50", "value": 25.362, "low": 23.873, "high": 33.091, "ours": true},
+        {"name": "diffutils", "version": "3.10", "value": 11.41, "low": 11.007, "high": 15.448}
       ]
     },
 
@@ -27,8 +27,8 @@
       "date": "2026-12-30",
       "computer": "Core i7-8700K, linux amd64",
       "rows": [
-        { "name": "parity", "version": "v0.3.50", "value": 6.797, "low": 6.383, "high": 7.191, "ours": true },
-        { "name": "diffutils", "version": "3.10", "value": 1.75, "low": 1.652, "high": 1.852 }
+        {"name": "parity", "version": "v0.3.50", "value": 6.797, "low": 6.383, "high": 7.191, "ours": true},
+        {"name": "diffutils", "version": "3.10", "value": 1.75, "low": 1.652, "high": 1.852}
       ]
     },
 
@@ -38,8 +38,8 @@
       "unit": "lines",
       "date": "2026-12-30",
       "rows": [
-        { "name": "parity", "value": 4562, "ours": true, "count": { "files": ["*.go"] } },
-        { "name": "copier", "version": "v9.19.1", "value": 4687, "count": { "files": ["*.py"], "repository": "https://github.com/copier-org/copier" } }
+        {"name": "parity", "value": 4562, "ours": true, "count": {"files": ["*.go"]}},
+        {"name": "copier", "version": "v9.19.1", "value": 4687, "count": {"files": ["*.py"], "repository": "https://github.com/copier-org/copier"}}
       ]
     }
   ]
@@ -65,17 +65,17 @@ Two sets of bars in one chart look like this, with numbers made up:
   {
     "title": "1,000 lines",
     "rows": [
-      { "name": "quicksort", "value": 12.5, "ours": true },
-      { "name": "bubblesort", "value": 81 }
+      {"name": "quicksort", "value": 12.5, "ours": true},
+      {"name": "bubblesort", "value": 81}
     ]
-  },
+ },
   {
     "title": "10,000 lines",
     "rows": [
-      { "name": "quicksort", "value": 140, "ours": true },
-      { "name": "bubblesort", "value": 8200 }
+      {"name": "quicksort", "value": 140, "ours": true},
+      {"name": "bubblesort", "value": 8200}
     ]
-  }
+ }
 ]
 ```
 

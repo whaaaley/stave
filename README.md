@@ -42,8 +42,8 @@ Save this as `charts.json`:
       "date": "2026-12-30",
       "computer": "Core i7-8700K, linux amd64",
       "rows": [
-        { "name": "quicksort", "value": 12.5, "ours": true },
-        { "name": "bubblesort", "value": 81 }
+        {"name": "quicksort", "value": 12.5, "ours": true},
+        {"name": "bubblesort", "value": 81}
       ]
     }
   ]
@@ -139,6 +139,10 @@ yardstick read time.svg hyperfine run.json
 Yardstick only draws bars and writes text, so its time is that of reading and writing a few small files.
 `count` takes longer, since it clones each repository it compares with.
 
+<img src="assets/results-size.svg" width="100%" alt="Lines of code of yardstick">
+
+The chart counts the Go code, without tests, blanks, comments or generated code.
+
 ## Compared with others
 
 ```
@@ -157,8 +161,11 @@ Choose a library, such as [Vega-Lite](https://vega.github.io/vega-lite/), for a 
 ```
 main.go             entry point
 src/
-  charts/           the form of charts.json
+  charts/           the form of charts.json, and every mistake in it
   cli/              the command, its usage page and its exit codes
+  count/            counts lines of code, here and in a clone
+  draw/             a chart's data as an SVG
+  measured/         what hyperfine, benchstat and GNU time write
 docs/
   reference.md      the data file, the commands and the look
 SKILL.md            rules for coding agents that change a chart
@@ -170,6 +177,8 @@ CLAUDE.md           links to this README, for Claude Code
 .parity/            which files yardstick keeps in step with its sibling projects
 countersign.toml    the checks and hooks only the maintainer may approve changes to
 .gitattributes      checks every text file out with LF line endings, on every platform
+assets/
+  results-size.svg  the lines-of-code chart above
 scripts/
   check             runs the lint, test and rule checks
 .github/workflows/  the checks, the file names, and the release of main after them
@@ -180,12 +189,13 @@ scripts/
 Run each check from the repository's root:
 
 ```sh
-scripts/check lint       # gofmt, go vet for Linux, macOS and Windows
+scripts/check lint       # gofmt, go vet for Linux, macOS and Windows, and the size chart
 scripts/check test       # go test ./...
 scripts/check decisions  # canon's rules in .canon/
 scripts/check github     # the page on GitHub, with gh
 ```
 
+When `lint` names a chart, the numbers or the code changed since it was drawn: `go run . count` counts and draws again.
 [Dogtag](https://whaaaley.github.io/dogtag/) holds each name to Conventional Files, and `names.yaml` runs it on every push: `go run github.com/whaaaley/dogtag@v0.5.2`.
 [Canon](https://github.com/whaaaley/canon) is a separate tool, and has to be installed.
 A GitHub page passes with a description of 115 to 140 characters, a website, at least five topics with `go` among them, and the three badges at the top of the README.
@@ -230,7 +240,7 @@ yardstick: run.json has no "quicksort", but "./quick" and "./bubble"
 **Fix:** Name each run as its row is named, or write the command into the row as `measured`:
 
 ```json
-{ "name": "quicksort", "measured": "./quick", "value": 12.5, "ours": true }
+{"name": "quicksort", "measured": "./quick", "value": 12.5, "ours": true}
 ```
 
 ## License
