@@ -125,6 +125,8 @@ Only tracked files count, so run `git add` on a new file first. Those that match
 - tests: files named so or in a folder of tests, and in Rust each module behind `#[cfg(test)]` or `#[cfg(all(test, …))]`, in the same file, in one of its own or in a folder
 - the folders `vendor`, `third_party`, `testdata`, `fixtures` and `grammars`
 
+Yardstick doesn't read `Cargo.toml`. When that names an unusual file as a program, such as `tool/start.rs`, and both `tool/start/checks.rs` and `tool/checks.rs` are there, `mod checks;` is taken for the first.
+
 ## The look
 
 The bars of the project are blue and all others gray, on a white page and on a dark one. The name stands at the left, the value at the right.
