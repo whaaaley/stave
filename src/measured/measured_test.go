@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/whaaaley/yardstick/src/charts"
+	"github.com/whaaaley/stave/src/charts"
 )
 
 var (

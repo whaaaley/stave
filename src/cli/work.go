@@ -7,10 +7,10 @@ import (
 	"io/fs"
 	"strings"
 
-	"github.com/whaaaley/yardstick/src/charts"
-	counting "github.com/whaaaley/yardstick/src/count"
-	"github.com/whaaaley/yardstick/src/draw"
-	"github.com/whaaaley/yardstick/src/measured"
+	"github.com/whaaaley/stave/src/charts"
+	counting "github.com/whaaaley/stave/src/count"
+	"github.com/whaaaley/stave/src/draw"
+	"github.com/whaaaley/stave/src/measured"
 )
 
 const dataFile = "charts.json"
@@ -70,7 +70,7 @@ func check() (string, int, *failure) {
 		return "", 2, problem
 	}
 	var old []string
-	next := "run yardstick draw"
+	next := "run stave draw"
 	for _, chart := range file.Charts {
 		picture, err := charts.ReadFile(chart.File)
 		if err != nil && !errors.Is(err, fs.ErrNotExist) {
@@ -91,12 +91,12 @@ func check() (string, int, *failure) {
 			}
 			if float64(lines) != *row.Value {
 				old = append(old, fmt.Sprintf("%s has %d lines, but %s says %v", row.Name, lines, dataFile, *row.Value))
-				next = "run yardstick count"
+				next = "run stave count"
 			}
 		}
 	}
 	if old != nil {
-		return "", 1, &failure{strings.Join(old, "\nyardstick: "), next}
+		return "", 1, &failure{strings.Join(old, "\nstave: "), next}
 	}
 	return "", 0, nil
 }

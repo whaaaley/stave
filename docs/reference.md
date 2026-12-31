@@ -2,7 +2,7 @@
 
 ## The data file
 
-`charts.json` in the project's root holds every chart of the project. People and scripts change this file, and yardstick draws the pictures from it.
+`charts.json` in the project's root holds every chart of the project. People and scripts change this file, and stave draws the pictures from it.
 
 ```json
 {
@@ -89,21 +89,21 @@ Two sets of bars in one chart look like this, with numbers made up:
 | `low`, `high` | the smallest and largest run, both or neither. They are kept, not drawn |
 | `ours` | `true` for the project's own bars, which are blue |
 | `measured` | the name in the measuring tool's output, when it isn't `name` |
-| `count` | for `lines`: which files `yardstick count` counts |
+| `count` | for `lines`: which files `stave count` counts |
 
 `count.files` are patterns as [git reads them](https://git-scm.com/docs/gitglossary#Documentation/gitglossary.txt-pathspec), such as `*.go` or `:!benches/*`.
 Without `count.repository` they are the project's own tracked files. With it, `version` is the tag that gets cloned.
 
-A key that isn't listed here is refused, and so is one that is missing. Yardstick never fills in a value by itself.
+A key that isn't listed here is refused, and so is one that is missing. Stave never fills in a value by itself.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `yardstick draw` | draws every SVG that `charts.json` names |
-| `yardstick check` | writes nothing, and fails when an SVG isn't what the data draws, or when the project's own lines changed |
-| `yardstick count` | counts the lines of every row with `count`, writes them into the data and draws |
-| `yardstick read <chart> <tool> <file>` | puts what a measuring tool wrote into the chart's rows and draws |
+| `stave draw` | draws every SVG that `charts.json` names |
+| `stave check` | writes nothing, and fails when an SVG isn't what the data draws, or when the project's own lines changed |
+| `stave count` | counts the lines of every row with `count`, writes them into the data and draws |
+| `stave read <chart> <tool> <file>` | puts what a measuring tool wrote into the chart's rows and draws |
 
 Each works on `charts.json` in the current folder. `<chart>` is the chart's `file`.
 
@@ -125,7 +125,7 @@ Only tracked files count, so run `git add` on a new file first. Those that match
 - tests: files named so or in a folder of tests, and in Rust each module behind `#[cfg(test)]` or `#[cfg(all(test, …))]`, in the same file, in one of its own or in a folder
 - the folders `vendor`, `third_party`, `testdata`, `fixtures` and `grammars`
 
-Yardstick doesn't read `Cargo.toml`. When that names an unusual file as a program, such as `tool/start.rs`, and both `tool/start/checks.rs` and `tool/checks.rs` are there, `mod checks;` is taken for the first.
+Stave doesn't read `Cargo.toml`. When that names an unusual file as a program, such as `tool/start.rs`, and both `tool/start/checks.rs` and `tool/checks.rs` are there, `mod checks;` is taken for the first.
 
 ## The look
 
@@ -152,6 +152,6 @@ Values in a group have the same number of decimals, enough to show two digits of
 A mistake in the data names its line:
 
 ```
-yardstick: charts.json:9: the title has 51 characters, and 44 fit a phone
-next: shorten it, then run yardstick draw
+stave: charts.json:9: the title has 51 characters, and 44 fit a phone
+next: shorten it, then run stave draw
 ```

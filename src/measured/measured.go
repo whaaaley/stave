@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/whaaaley/yardstick/src/charts"
+	"github.com/whaaaley/stave/src/charts"
 )
 
 // numbers are a value and, when both are known, its smallest and largest run, in seconds, bytes or a plain count.

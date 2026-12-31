@@ -13,7 +13,7 @@ func TestTheReadmeShowsTheUsagePage(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !strings.Contains(string(readme), "```\n"+page+"```\n") {
-		t.Error("README.md shows another usage page than yardstick help prints")
+		t.Error("README.md shows another usage page than stave help prints")
 	}
 }
 

@@ -5,19 +5,19 @@ import (
 	"io"
 	"slices"
 
-	"github.com/whaaaley/yardstick/src/charts"
+	"github.com/whaaaley/stave/src/charts"
 )
 
 const page = `NAME
-    yardstick - draws a project's charts from one data file
+    stave - draws a project's charts from one data file
 
 SYNOPSIS
-    yardstick draw
-    yardstick check
-    yardstick count
-    yardstick read <chart> hyperfine|benchstat|time <file>
-    yardstick --version
-    yardstick help
+    stave draw
+    stave check
+    stave count
+    stave read <chart> hyperfine|benchstat|time <file>
+    stave --version
+    stave help
 
 DESCRIPTION
     draw writes every SVG that charts.json in the current folder
@@ -39,7 +39,7 @@ DESCRIPTION
 
 OPTIONS
     --version, -v
-        Print the version yardstick was built at, such as v0.1.4, or
+        Print the version stave was built at, such as v0.1.4, or
         (devel) for a build outside a release.
 
     help, --help
@@ -63,11 +63,11 @@ type failure struct{ reason, next string }
 func Run(args []string, stdout, stderr io.Writer) int {
 	text, code, problem := answer(args)
 	if problem != nil {
-		fmt.Fprintf(stderr, "yardstick: %s\nnext: %s\n", problem.reason, problem.next)
+		fmt.Fprintf(stderr, "stave: %s\nnext: %s\n", problem.reason, problem.next)
 		return code
 	}
 	if _, err := io.WriteString(stdout, text); err != nil {
-		fmt.Fprintf(stderr, "yardstick: can't print the answer: %v\nnext: run it again, and read all it prints\n", err)
+		fmt.Fprintf(stderr, "stave: can't print the answer: %v\nnext: run it again, and read all it prints\n", err)
 		return 2
 	}
 	return 0
@@ -76,11 +76,11 @@ func Run(args []string, stdout, stderr io.Writer) int {
 func answer(args []string) (text string, code int, problem *failure) {
 	switch {
 	case len(args) == 0:
-		return "", 2, &failure{"no command is given", "run yardstick draw, or yardstick help for all it does"}
+		return "", 2, &failure{"no command is given", "run stave draw, or stave help for all it does"}
 	case len(args) == 1 && (args[0] == "help" || args[0] == "--help"):
 		return page, 0, nil
 	case len(args) == 1 && (args[0] == "--version" || args[0] == "-v"):
-		return "yardstick " + version() + "\n", 0, nil
+		return "stave " + version() + "\n", 0, nil
 	case len(args) == 1 && args[0] == "draw":
 		text, problem = change(func(charts.File) *failure { return nil })
 		return text, 2, problem
@@ -93,9 +93,9 @@ func answer(args []string) (text string, code int, problem *failure) {
 		text, problem = change(func(file charts.File) *failure { return fill(file, args[1], args[2], args[3]) })
 		return text, 2, problem
 	case args[0] == "read":
-		return "", 2, &failure{"read takes a chart, a tool and a file", "run yardstick read <chart> hyperfine|benchstat|time <file>"}
+		return "", 2, &failure{"read takes a chart, a tool and a file", "run stave read <chart> hyperfine|benchstat|time <file>"}
 	case slices.Contains([]string{"draw", "check", "count", "help", "--help", "--version", "-v"}, args[0]):
-		return "", 2, &failure{fmt.Sprintf("%s takes nothing after it, but got %q", args[0], args[1]), "run yardstick " + args[0]}
+		return "", 2, &failure{fmt.Sprintf("%s takes nothing after it, but got %q", args[0], args[1]), "run stave " + args[0]}
 	}
-	return "", 2, &failure{fmt.Sprintf("%q is no command", args[0]), "run yardstick draw, or yardstick help for all it does"}
+	return "", 2, &failure{fmt.Sprintf("%q is no command", args[0]), "run stave draw, or stave help for all it does"}
 }

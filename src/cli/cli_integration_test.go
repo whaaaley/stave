@@ -108,7 +108,7 @@ func TestCheckFindsANumberThatChanged(t *testing.T) {
 	write(t, "charts.json", strings.Replace(read(t, "charts.json"), "81", "82", 1))
 	before := read(t, "assets/time.svg")
 	says := run(t, 1, "check")
-	if !strings.Contains(says, "assets/time.svg") || strings.Contains(says, "size.svg") || !strings.Contains(says, "next: run yardstick draw") {
+	if !strings.Contains(says, "assets/time.svg") || strings.Contains(says, "size.svg") || !strings.Contains(says, "next: run stave draw") {
 		t.Error(says)
 	}
 	if read(t, "assets/time.svg") != before {
@@ -120,7 +120,7 @@ func TestCheckFindsLinesThatChanged(t *testing.T) {
 	project(t)
 	run(t, 0, "draw")
 	write(t, "main.go", "package main\n\nfunc main() {}\n\nvar x = 1\n")
-	if says := run(t, 1, "check"); !strings.Contains(says, "shop has 3 lines") || !strings.Contains(says, "next: run yardstick count") {
+	if says := run(t, 1, "check"); !strings.Contains(says, "shop has 3 lines") || !strings.Contains(says, "next: run stave count") {
 		t.Error(says)
 	}
 }
@@ -172,7 +172,7 @@ func TestMistakesSayWhatToDo(t *testing.T) {
 	write(t, "run.json", `{"results":[]}`)
 	for _, args := range [][]string{{}, {"paint"}, {"draw", "more"}, {"read"}, {"read", "none.svg", "hyperfine", "run.json"},
 		{"read", "assets/time.svg", "stopwatch", "run.json"}, {"read", "assets/time.svg", "hyperfine", "none.json"}} {
-		if says := run(t, 2, args...); !strings.HasPrefix(says, "yardstick: ") || !strings.Contains(says, "\nnext: ") {
+		if says := run(t, 2, args...); !strings.HasPrefix(says, "stave: ") || !strings.Contains(says, "\nnext: ") {
 			t.Errorf("%v: %s", args, says)
 		}
 	}
@@ -181,7 +181,7 @@ func TestMistakesSayWhatToDo(t *testing.T) {
 func TestAMistakeInTheDataNamesItsLine(t *testing.T) {
 	project(t)
 	write(t, "charts.json", strings.Replace(data, `"ms"`, `"hours"`, 1))
-	if says := run(t, 2, "draw"); !strings.HasPrefix(says, "yardstick: charts.json:7: ") {
+	if says := run(t, 2, "draw"); !strings.HasPrefix(says, "stave: charts.json:7: ") {
 		t.Error(says)
 	}
 }

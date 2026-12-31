@@ -96,7 +96,7 @@ func (f File) fault(there func(string) bool) *fault {
 		return &fault{"", "the version is missing", `begin the file with "version": 1`}
 	}
 	if f.Version != Version {
-		return &fault{"/version", fmt.Sprintf("this yardstick reads version %d of the form, not %d", Version, f.Version), "install the newest yardstick, or write version 1"}
+		return &fault{"/version", fmt.Sprintf("this stave reads version %d of the form, not %d", Version, f.Version), "install the newest stave, or write version 1"}
 	}
 	if len(f.Charts) == 0 {
 		return &fault{"", "it holds no charts", "add a chart, as docs/reference.md shows"}

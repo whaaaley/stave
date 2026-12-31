@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/whaaaley/yardstick/src/cli"
+	"github.com/whaaaley/stave/src/cli"
 )
 
 func main() {

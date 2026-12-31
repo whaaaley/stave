@@ -1,3 +1,3 @@
-module github.com/whaaaley/yardstick
+module github.com/whaaaley/stave
 
 go 1.27.4

@@ -50,7 +50,7 @@ func readRegular(path string) ([]byte, error) {
 
 // Cloned reads the matching files of a repository at a tag, from a clone that is gone afterwards.
 func Cloned(repository, tag string, patterns []string) (project Project, err error) {
-	folder, err := os.MkdirTemp("", "yardstick-")
+	folder, err := os.MkdirTemp("", "stave-")
 	if err != nil {
 		return Project{}, err
 	}

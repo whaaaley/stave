@@ -20,7 +20,7 @@
       "unit": "lines",
       "date": "2026-12-30",
       "rows": [
-        {"name": "yardstick", "value": 1242, "ours": true, "count": {"files": ["*.go"]}}
+        {"name": "stave", "value": 1242, "ours": true, "count": {"files": ["*.go"]}}
       ]
     }
   ]

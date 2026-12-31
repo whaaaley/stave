@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/whaaaley/yardstick/src/charts"
+	"github.com/whaaaley/stave/src/charts"
 )
 
 func row(name, version string, value float64) charts.Row {
