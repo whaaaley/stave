@@ -101,16 +101,16 @@ func (f File) fault(there func(string) bool) *fault {
 	if len(f.Charts) == 0 {
 		return &fault{"", "it holds no charts", "add a chart, as docs/reference.md shows"}
 	}
-	files := map[string]bool{}
 	for at, chart := range f.Charts {
 		place := fmt.Sprintf("/charts/%d", at)
 		if found := chart.fault(place, there); found != nil {
 			return found
 		}
-		if files[same(chart.File)] {
-			return &fault{place + "/file", chart.File + " is another chart's file too", "give each chart a file of its own"}
+		for _, other := range f.Charts[:at] {
+			if clash(chart.File, other.File) {
+				return &fault{place + "/file", fmt.Sprintf("%s and another chart's %s can't both be there", chart.File, other.File), "give each chart a file of its own"}
+			}
 		}
-		files[same(chart.File)] = true
 	}
 	return nil
 }

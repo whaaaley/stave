@@ -164,3 +164,15 @@ func TestParseRefusesTwoChartsWhoseFilesDifferInCaseAlone(t *testing.T) {
 		t.Errorf("got %+v", problem)
 	}
 }
+
+func TestParseRefusesAFileBelowAnotherChartsFile(t *testing.T) {
+	first := small[strings.Index(small, "    {"):strings.Index(small, "\n  ]\n}")]
+	below := strings.Replace(first, "time.svg", "time.svg/detail.svg", 1)
+	for _, both := range []string{first + ",\n" + below, below + ",\n" + first} {
+		_, err := Parse([]byte(strings.Replace(small, first, both, 1)))
+		var problem *Problem
+		if !errors.As(err, &problem) || problem.Line != 16 {
+			t.Errorf("got %+v", problem)
+		}
+	}
+}

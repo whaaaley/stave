@@ -17,5 +17,8 @@ func portable(file string) bool {
 	return plainPath.MatchString(file) && path.Clean(file) == file && !reserved.MatchString(file) && !loose.MatchString(file)
 }
 
-// same gives one text for all spellings of a path that macOS and Windows take for one file.
-func same(file string) string { return strings.ToLower(file) }
+// clash says whether two paths are one file on macOS or Windows, or one lies below the other.
+func clash(a, b string) bool {
+	a, b = strings.ToLower(a), strings.ToLower(b)
+	return a == b || strings.HasPrefix(a, b+"/") || strings.HasPrefix(b, a+"/")
+}

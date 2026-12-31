@@ -4,7 +4,6 @@ package count
 import (
 	"path"
 	"regexp"
-	"slices"
 	"strings"
 )
 
@@ -21,16 +20,20 @@ var (
 )
 
 func Lines(files []Text) int {
-	tests := testModules(files)
+	sources := map[string]source{}
+	for _, file := range files {
+		if path.Ext(file.Path) == ".rs" {
+			sources[file.Path] = parse(file.Body)
+		}
+	}
+	tests := testModules(sources)
 	total := 0
 	for _, file := range files {
-		if others.MatchString(file.Path) || testFile.MatchString(file.Path) || slices.ContainsFunc(tests, func(test string) bool {
-			return file.Path == test || strings.HasSuffix(test, "/") && strings.HasPrefix(file.Path, test)
-		}) {
+		if others.MatchString(file.Path) || testFile.MatchString(file.Path) || tests[file.Path] {
 			continue
 		}
-		if path.Ext(file.Path) == ".rs" {
-			file.Body = withoutTests(file.Body)
+		if rust, ok := sources[file.Path]; ok {
+			file.Body = rust.withoutTests()
 		}
 		total += lines(file)
 	}
