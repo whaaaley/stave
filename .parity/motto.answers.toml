@@ -5,22 +5,6 @@
 why = "owner.toml leaves every public project; standards checks for the name itself."
 verdict = "project"
 behavior = "which shared rule files the project holds"
-[files.".canon-shared/readme.toml"]
-
-[[files.".canon-shared/readme.toml".16299b36d3cd]]
-why = "A new project starts with the newest shared rules, and motto takes them with its next release."
-verdict = "project"
-behavior = "which README rules canon checks"
-
-[[files.".canon-shared/readme.toml".9f8f5c66531d]]
-why = "A new project starts with the newest shared rules, and motto takes them with its next release."
-verdict = "project"
-behavior = "which README rules canon checks"
-
-[[files.".canon-shared/readme.toml".da44183880ae]]
-why = "A new project starts with the newest shared rules, and motto takes them with its next release."
-verdict = "project"
-behavior = "which README rules canon checks"
 [files.".canon/scripts.toml"]
 
 [[files.".canon/scripts.toml".6b6a3a09e28e]]
@@ -28,11 +12,6 @@ why = "No script here ends in .sh, since stave draws the chart that loc.sh draws
 verdict = "project"
 behavior = "which files the shell rule reads"
 [files.".github/workflows/check.yaml"]
-
-[[files.".github/workflows/check.yaml".487e1c1881d9]]
-why = "A new project starts at the newest release of each tool, and motto moves its pins with its own next release."
-verdict = "project"
-behavior = "which released version of the tool checks or releases the project"
 
 [[files.".github/workflows/check.yaml".5551cb2527df]]
 why = "A new project starts at the newest release of each tool, and motto moves its pins with its own next release."
