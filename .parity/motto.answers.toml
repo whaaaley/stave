@@ -1,0 +1,74 @@
+[files]
+[files.".canon-shared/owner.toml"]
+
+[[files.".canon-shared/owner.toml".file]]
+why = "owner.toml leaves every public project; standards checks for the name itself."
+verdict = "project"
+behavior = "which shared rule files the project holds"
+[files.".canon-shared/readme.toml"]
+
+[[files.".canon-shared/readme.toml".16299b36d3cd]]
+why = "A new project starts with the newest shared rules, and motto takes them with its next release."
+verdict = "project"
+behavior = "which README rules canon checks"
+
+[[files.".canon-shared/readme.toml".9f8f5c66531d]]
+why = "A new project starts with the newest shared rules, and motto takes them with its next release."
+verdict = "project"
+behavior = "which README rules canon checks"
+
+[[files.".canon-shared/readme.toml".da44183880ae]]
+why = "A new project starts with the newest shared rules, and motto takes them with its next release."
+verdict = "project"
+behavior = "which README rules canon checks"
+[files.".canon/scripts.toml"]
+
+[[files.".canon/scripts.toml".6b6a3a09e28e]]
+why = "No script here ends in .sh, since yardstick draws the chart that loc.sh draws in motto."
+verdict = "project"
+behavior = "which files the shell rule reads"
+[files.".github/workflows/check.yaml"]
+
+[[files.".github/workflows/check.yaml".487e1c1881d9]]
+why = "A new project starts at the newest release of each tool, and motto moves its pins with its own next release."
+verdict = "project"
+behavior = "which released version of the tool checks or releases the project"
+
+[[files.".github/workflows/check.yaml".5551cb2527df]]
+why = "A new project starts at the newest release of each tool, and motto moves its pins with its own next release."
+verdict = "project"
+behavior = "which released version of the tool checks or releases the project"
+
+[[files.".github/workflows/check.yaml".cf1732e023ae]]
+why = "The comment names the project the checks belong to."
+verdict = "project"
+behavior = "none, the comment names this project"
+[files.".github/workflows/release.yaml"]
+
+[[files.".github/workflows/release.yaml".629f2f6a7467]]
+why = "A new project starts at the newest release of each tool, and motto moves its pins with its own next release."
+verdict = "project"
+behavior = "which released version of the tool checks or releases the project"
+[files.".hooks/commit-msg"]
+
+[[files.".hooks/commit-msg".a9a7ac8a431d]]
+why = "A new project starts at the newest release of each tool, and motto moves its pins with its own next release."
+verdict = "project"
+behavior = "which released version of the tool checks or releases the project"
+[files."scripts/check"]
+
+[[files."scripts/check".2eec057fbd0f]]
+why = "Yardstick counts the lines and checks its own chart, and motto takes that over once its chart comes from yardstick."
+verdict = "project"
+behavior = "which program checks the size chart"
+
+[[files."scripts/check".a003a492cce6]]
+why = "The comment names the project the checks belong to."
+verdict = "project"
+behavior = "none, the comment names this project"
+[files."scripts/loc.sh"]
+
+[[files."scripts/loc.sh".file]]
+why = "Yardstick counts the lines and draws its own chart, and motto takes that over once its chart comes from yardstick."
+verdict = "project"
+behavior = "which program draws the size chart"
