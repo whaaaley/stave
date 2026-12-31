@@ -46,30 +46,33 @@ func TestParseNamesTheLineOfAMistake(t *testing.T) {
 		line     int
 		says     string
 	}{
-		"a misspelled key":           {`"unit"`, `"units"`, 7, `"units"`},
-		"a key twice":                {`"unit": "ms",`, `"unit": "ms", "unit": "s",`, 7, "unit"},
-		"broken JSON":                {`"unit": "ms",`, `"unit": "ms"`, 8, ""},
-		"a number for a text":        {`"unit": "ms"`, `"unit": 5`, 7, "unit"},
-		"another form":               {`"version": 1`, `"version": 2`, 2, "version"},
-		"no form":                    {`"version": 1,`, ``, 1, "version"},
-		"a long title":               {`Time to sort`, long, 6, "45 characters"},
-		"no title":                   {`"title": "Time to sort",`, ``, 4, "title"},
-		"an unknown unit":            {`"ms"`, `"msec"`, 7, "msec"},
-		"no unit":                    {`"unit": "ms",`, ``, 4, "unit"},
-		"a date in another form":     {`2026-12-30`, `30.12.2026`, 8, "30.12.2026"},
-		"no computer":                {`"computer": "a PC",`, ``, 4, "computer"},
-		"a file outside":             {`time.svg`, `../time.svg`, 5, "../time.svg"},
-		"a file that is no SVG":      {`time.svg`, `time.png`, 5, "time.png"},
-		"a row without a value":      {`"bubblesort", "value": 81`, `"bubblesort"`, 12, "value"},
-		"a value below 0":            {`81`, `-81`, 12, "-81"},
-		"no row of ours":             {`, "ours": true`, ``, 10, "ours"},
-		"low without high":           {`81`, `81, "low": 80`, 12, "high"},
-		"a low above the value":      {`81`, `81, "low": 82, "high": 90`, 12, "low"},
-		"a long name":                {`bubblesort`, long, 12, "45 characters"},
-		"the same name twice":        {`bubblesort`, `quicksort`, 12, "quicksort"},
-		"a count outside lines":      {`81`, `81, "count": {"files": ["*.go"]}`, 12, "lines"},
-		"rows and groups":            {`"rows"`, `"groups": [], "rows"`, 4, "groups"},
-		"something behind the chart": {"  ]\n}\n", "  ]\n}\n{}\n", 17, ""},
+		"a misspelled key":                {`"unit"`, `"units"`, 7, `"units"`},
+		"a key twice":                     {`"unit": "ms",`, `"unit": "ms", "unit": "s",`, 7, "unit"},
+		"broken JSON":                     {`"unit": "ms",`, `"unit": "ms"`, 8, ""},
+		"a number for a text":             {`"unit": "ms"`, `"unit": 5`, 7, "unit"},
+		"another form":                    {`"version": 1`, `"version": 2`, 2, "version"},
+		"no form":                         {`"version": 1,`, ``, 1, "version"},
+		"a long title":                    {`Time to sort`, long, 6, "45 characters"},
+		"no title":                        {`"title": "Time to sort",`, ``, 4, "title"},
+		"an unknown unit":                 {`"ms"`, `"msec"`, 7, "msec"},
+		"no unit":                         {`"unit": "ms",`, ``, 4, "unit"},
+		"a date in another form":          {`2026-12-30`, `30.12.2026`, 8, "30.12.2026"},
+		"no computer":                     {`"computer": "a PC",`, ``, 4, "computer"},
+		"a file outside":                  {`time.svg`, `../time.svg`, 5, "../time.svg"},
+		"a file that is no SVG":           {`time.svg`, `time.png`, 5, "time.png"},
+		"a second spelling of a file":     {`time.svg`, `./time.svg`, 5, "./time.svg"},
+		"a name Windows keeps for itself": {`time.svg`, `assets/AUX.svg`, 5, "AUX"},
+		"a sign Windows refuses":          {`time.svg`, `a:b.svg`, 5, "a:b.svg"},
+		"a row without a value":           {`"bubblesort", "value": 81`, `"bubblesort"`, 12, "value"},
+		"a value below 0":                 {`81`, `-81`, 12, "-81"},
+		"no row of ours":                  {`, "ours": true`, ``, 10, "ours"},
+		"low without high":                {`81`, `81, "low": 80`, 12, "high"},
+		"a low above the value":           {`81`, `81, "low": 82, "high": 90`, 12, "low"},
+		"a long name":                     {`bubblesort`, long, 12, "45 characters"},
+		"the same name twice":             {`bubblesort`, `quicksort`, 12, "quicksort"},
+		"a count outside lines":           {`81`, `81, "count": {"files": ["*.go"]}`, 12, "lines"},
+		"rows and groups":                 {`"rows"`, `"groups": [], "rows"`, 4, "groups"},
+		"something behind the chart":      {"  ]\n}\n", "  ]\n}\n{}\n", 17, ""},
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, err := Parse([]byte(strings.Replace(small, c.old, c.new, 1)))
@@ -150,5 +153,14 @@ func TestFormatWritesGroups(t *testing.T) {
 	got, err := Format(file)
 	if err != nil || string(got) != text {
 		t.Errorf("%v\n%s", err, got)
+	}
+}
+
+func TestParseRefusesTwoChartsWhoseFilesDifferInCaseAlone(t *testing.T) {
+	first := small[strings.Index(small, "    {"):strings.Index(small, "\n  ]\n}")]
+	_, err := Parse([]byte(strings.Replace(small, first, first+",\n"+strings.Replace(first, "time.svg", "Time.svg", 1), 1)))
+	var problem *Problem
+	if !errors.As(err, &problem) || problem.Line != 16 {
+		t.Errorf("got %+v", problem)
 	}
 }

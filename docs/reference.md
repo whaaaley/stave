@@ -50,7 +50,7 @@
 
 | Key | Holds |
 | --- | --- |
-| `file` | the SVG, seen from the data file's folder |
+| `file` | the SVG, seen from the data file's folder, in letters, digits, `.`, `_`, `-` and spaces |
 | `title` | what is measured, at most 44 characters, so it fits a phone |
 | `unit` | `ns`, `us`, `ms`, `s`, `B`, `KiB`, `MiB`, `GiB`, `lines`, or empty for a plain number |
 | `date` | the day the numbers were taken, as `2026-12-30` |
@@ -119,10 +119,10 @@ Each works on `charts.json` in the current folder. `<chart>` is the chart's `fil
 
 ### What counts as a line
 
-Tracked files that match, without:
+Only tracked files count, so run `git add` on a new file first. Those that match count, without:
 
 - blank lines, comments and generated files
-- tests: files named so or in a folder of tests, and in Rust a module behind `#[cfg(test)]`, in the same file or in one of its own
+- tests: files named so or in a folder of tests, and in Rust each module behind `#[cfg(test)]`, in the same file, in one of its own or in a folder
 - the folders `vendor`, `third_party`, `testdata`, `fixtures` and `grammars`
 
 ## The look

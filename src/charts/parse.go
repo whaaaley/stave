@@ -7,9 +7,7 @@ import (
 	"encoding/json/v2"
 	"errors"
 	"fmt"
-	"path/filepath"
 	"slices"
-	"strings"
 	"time"
 	"unicode/utf8"
 )
@@ -109,10 +107,10 @@ func (f File) fault(there func(string) bool) *fault {
 		if found := chart.fault(place, there); found != nil {
 			return found
 		}
-		if files[chart.File] {
-			return &fault{place + "/file", chart.File + " is already another chart's", "give each chart a file of its own"}
+		if files[same(chart.File)] {
+			return &fault{place + "/file", chart.File + " is another chart's file too", "give each chart a file of its own"}
 		}
-		files[chart.File] = true
+		files[same(chart.File)] = true
 	}
 	return nil
 }
@@ -123,8 +121,8 @@ func (c Chart) fault(place string, there func(string) bool) *fault {
 			return &fault{place, "the chart's " + key + " is missing", "add it, as docs/reference.md shows"}
 		}
 	}
-	if !filepath.IsLocal(filepath.FromSlash(c.File)) || !strings.HasSuffix(c.File, ".svg") || strings.Contains(c.File, `\`) {
-		return &fault{place + "/file", fmt.Sprintf("%q is no SVG below this folder", c.File), "name one such as assets/results-time.svg"}
+	if !portable(c.File) {
+		return &fault{place + "/file", fmt.Sprintf("%q is no path of an SVG that every system takes", c.File), "name one such as assets/results-time.svg"}
 	}
 	if c.Title == "" {
 		return &fault{place + "/title", "the title is empty", "say what is measured"}

@@ -17,7 +17,13 @@ func TestLinesCountsCodeAlone(t *testing.T) {
 			{"src/tests.rs", []byte("x\n")}, {"test_a.py", []byte("x\n")}, {"latest.go", []byte("x\n")}}, 1},
 		"folders of others": {[]Text{
 			{"vendor/a.go", []byte("x\n")}, {"a/testdata/b.go", []byte("x\n")}, {"third_party/a.go", []byte("x\n")}, {"fixtures/a.go", []byte("x\n")}, {"grammars/a.go", []byte("x\n")}}, 0},
-		"a Rust test module":   {[]Text{{"src/a.rs", []byte("fn a() {}\n#[cfg(test)]\nmod tests {\n  fn b() {}\n}\n")}}, 1},
+		"a Rust test module":                        {[]Text{{"src/a.rs", []byte("fn a() {}\n#[cfg(test)]\nmod tests {\n  fn b() {}\n}\n")}}, 1},
+		"code behind a Rust test module":            {[]Text{{"src/a.rs", []byte("fn a() {}\n#[cfg(test)]\nmod tests {\n  fn b() {}\n}\nfn later() {}\n")}}, 2},
+		"braces that open and close nothing":        {[]Text{{"src/a.rs", []byte("#[cfg(test)]\nmod tests {\n  // }\n  /* } /* } */ } */\n  const A: &str = \"}\\\"}\";\n  const B: &str = r#\"\n}\"}\n\"#;\n  const C: char = '}';\n  const D: char = '\\'';\n  fn e<'a>(x: &'a str) {}\n}\nfn later() {}\n")}}, 1},
+		"a Rust test module with another attribute": {[]Text{{"src/a.rs", []byte("#[cfg(test)]\n#[allow(unused)]\nmod tests {\n  fn b() {}\n}\n")}}, 0},
+		"a Rust test module on one line":            {[]Text{{"src/a.rs", []byte("#[cfg(test)]\nmod tests {}\nfn a() {}\n")}}, 1},
+		"a Rust test module in a folder of its own": {[]Text{
+			{"src/lib.rs", []byte("#[cfg(test)]\nmod checks;\n")}, {"src/checks/mod.rs", []byte("mod part;\n")}, {"src/checks/part.rs", []byte("fn x() {}\n")}}, 2},
 		"a Rust test function": {[]Text{{"src/a.rs", []byte("#[cfg(test)]\nfn helper() {}\nfn a() {}\n")}}, 3},
 		"a Rust test module in a file of its own": {[]Text{
 			{"src/lib.rs", []byte("#[cfg(test)]\nmod checks;\nmod b;\n")}, {"src/checks.rs", []byte("fn x() {}\n")},
