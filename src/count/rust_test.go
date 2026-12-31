@@ -24,6 +24,9 @@ func TestLinesFollowsRustsModules(t *testing.T) {
 		"all on one line":                        {map[string]string{"src/lib.rs": "#[cfg(test)] mod checks { fn helper() {} }\n#[cfg( test )] #[allow(unused)] pub(crate) mod more;\nfn a() {}\n", "src/more.rs": one}, 2},
 		"a test module inside another":           {map[string]string{"src/lib.rs": "mod feature {\n  fn a() {}\n  #[cfg(test)]\n  mod checks {\n    fn b() {}\n  }\n}\n"}, 3},
 		"a brace on the next line":               {map[string]string{"src/lib.rs": mark + "mod checks\n{\n  fn b() {}\n}\n"}, 0},
+		"spaces where Rust takes them":           {map[string]string{"src/lib.rs": "# [ cfg (test) ] mod checks { fn helper() {} }\n# [ cfg ( test , ) ]\n# [ path = \"c.rs\" ]\nmod more;\nfn a() {}\n", "src/c.rs": one}, 4},
+		"a test and something else":              {map[string]string{"src/lib.rs": "#[cfg(all(test, unix))]\nmod a {}\n#[cfg(all(not(windows), test))]\nmod b {}\n#[cfg(any(test, unix))]\nmod c {}\n#[cfg(not(test))]\nmod d {}\n"}, 4},
+		"a raw name":                             {map[string]string{"src/lib.rs": mark + "mod r#try;\n", "src/try.rs": one}, 2},
 		"a module for tests and for the program": {map[string]string{"src/lib.rs": mark + "mod a;\n#[cfg(not(test))]\nmod a;\n", "src/a.rs": "mod b;\n", "src/a/b.rs": one}, 6},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -31,9 +34,16 @@ func TestLinesFollowsRustsModules(t *testing.T) {
 			for path, body := range c.files {
 				files = append(files, Text{path, []byte(body)})
 			}
-			if got := Lines(files); got != c.want {
+			if got := Lines(Project{files, files}); got != c.want {
 				t.Errorf("counted %d, want %d", got, c.want)
 			}
 		})
+	}
+}
+
+func TestLinesAsksFilesThatAreNotCounted(t *testing.T) {
+	checks := Text{"src/checks.rs", []byte(one)}
+	if got := Lines(Project{[]Text{checks}, []Text{checks, {"src/lib.rs", []byte(mark + "mod checks;\n")}}}); got != 0 {
+		t.Errorf("counted %d", got)
 	}
 }

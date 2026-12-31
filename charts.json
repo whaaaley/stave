@@ -7,7 +7,7 @@
       "unit": "lines",
       "date": "2026-12-30",
       "rows": [
-        {"name": "yardstick", "value": 1207, "ours": true, "count": {"files": ["*.go"]}}
+        {"name": "yardstick", "value": 1217, "ours": true, "count": {"files": ["*.go"]}}
       ]
     }
   ]

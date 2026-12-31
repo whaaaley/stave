@@ -8,9 +8,9 @@ import (
 
 // A module with the attributes before it. It stands there or, behind a semicolon, in a file of its own.
 var (
-	module    = regexp.MustCompile(`((?:#\[(?:[^\[\]]|\[[^\[\]]*\])*\]\s*)*)\b(?:pub\s*(?:\([^)]*\)\s*)?\s)?\s*mod\s+(\w+)\s*([;{])`)
-	forTests  = regexp.MustCompile(`#\[\s*cfg\(\s*test\s*\)\s*\]`)
-	pathGiven = regexp.MustCompile(`#\[\s*path\s*=\s*"([^"]+)"\s*\]`)
+	module    = regexp.MustCompile(`((?:#\s*\[(?:[^\[\]]|\[[^\[\]]*\])*\]\s*)*)\b(?:pub\s*(?:\([^)]*\)\s*)?\s)?\s*mod\s+(?:r#)?(\w+)\s*([;{])`)
+	forTests  = regexp.MustCompile(`#\s*\[\s*cfg\s*\(\s*(?:all\s*\((?:(?:[^()]|\([^()]*\))*,)?\s*)?test\s*[,)]`)
+	pathGiven = regexp.MustCompile(`#\s*\[\s*path\s*=\s*r?#*"([^"]+)"`)
 )
 
 // source is one Rust file. Its code is the body with a space for each letter of a comment, a text or a character, so what stands there is no code, and each place is the same in both.

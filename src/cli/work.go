@@ -130,7 +130,7 @@ func countRow(row *charts.Row) (int, *failure) {
 	return lines, nil
 }
 
-func texts(row *charts.Row) ([]counting.Text, error) {
+func texts(row *charts.Row) (counting.Project, error) {
 	if row.Count.Repository == "" {
 		return counting.Tracked(".", row.Count.Files)
 	}

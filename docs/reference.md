@@ -122,7 +122,7 @@ Each works on `charts.json` in the current folder. `<chart>` is the chart's `fil
 Only tracked files count, so run `git add` on a new file first. Those that match count, without:
 
 - blank lines, comments and generated files
-- tests: files named so or in a folder of tests, and in Rust each module behind `#[cfg(test)]`, in the same file, in one of its own or in a folder
+- tests: files named so or in a folder of tests, and in Rust each module behind `#[cfg(test)]` or `#[cfg(all(test, …))]`, in the same file, in one of its own or in a folder
 - the folders `vendor`, `third_party`, `testdata`, `fixtures` and `grammars`
 
 ## The look

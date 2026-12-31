@@ -30,7 +30,7 @@ func TestLinesCountsCodeAlone(t *testing.T) {
 			{"src/b.rs", []byte("#[cfg(test)]\npub(crate) mod inner;\n")}, {"src/b/inner.rs", []byte("fn x() {}\n")}, {"src/inner.rs", []byte("fn x() {}\n")}}, 6},
 	} {
 		t.Run(name, func(t *testing.T) {
-			if got := Lines(c.files); got != c.want {
+			if got := Lines(Project{c.files, c.files}); got != c.want {
 				t.Errorf("counted %d, want %d", got, c.want)
 			}
 		})

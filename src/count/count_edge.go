@@ -10,8 +10,17 @@ import (
 	"strings"
 )
 
-// Tracked reads the files that git tracks in the folder and that match the patterns. One that is gone from the disk is left out.
-func Tracked(folder string, patterns []string) ([]Text, error) {
+// Tracked reads the files that git tracks in the folder and that match the patterns, and all of its Rust files. One that is gone from the disk is left out.
+func Tracked(folder string, patterns []string) (Project, error) {
+	chosen, err := tracked(folder, patterns)
+	if err != nil {
+		return Project{}, err
+	}
+	rust, err := tracked(folder, []string{"*.rs"})
+	return Project{chosen, rust}, err
+}
+
+func tracked(folder string, patterns []string) ([]Text, error) {
 	list, err := git(folder, append([]string{"ls-files", "-z", "--"}, patterns...)...)
 	if err != nil {
 		return nil, err
@@ -40,14 +49,14 @@ func readRegular(path string) ([]byte, error) {
 }
 
 // Cloned reads the matching files of a repository at a tag, from a clone that is gone afterwards.
-func Cloned(repository, tag string, patterns []string) (files []Text, err error) {
+func Cloned(repository, tag string, patterns []string) (project Project, err error) {
 	folder, err := os.MkdirTemp("", "yardstick-")
 	if err != nil {
-		return nil, err
+		return Project{}, err
 	}
 	defer func() { err = errors.Join(err, os.RemoveAll(folder)) }()
 	if _, err := git(folder, "clone", "--quiet", "--depth=1", "--branch="+tag, "--", repository, "."); err != nil {
-		return nil, err
+		return Project{}, err
 	}
 	return Tracked(folder, patterns)
 }

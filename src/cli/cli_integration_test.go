@@ -192,3 +192,12 @@ func TestNoDataFileSaysSo(t *testing.T) {
 		t.Error(says)
 	}
 }
+
+func TestCountLeavesOutATestThatAnUncountedFileNames(t *testing.T) {
+	t.Chdir(repository(t, map[string]string{"src/lib.rs": "#[cfg(test)]\nmod checks;\n", "src/checks.rs": "fn x() {}\n", "src/keep.rs": "fn y() {}\n"}))
+	write(t, "charts.json", `{"version": 1, "charts": [{"file": "size.svg", "title": "Lines of code", "unit": "lines", "date": "2026-12-30", "rows": [{"name": "a", "value": 9, "ours": true, "count": {"files": ["src/checks.rs", "src/keep.rs"]}}]}]}`)
+	run(t, 0, "count")
+	if text := read(t, "charts.json"); !strings.Contains(text, `"value": 1,`) {
+		t.Error(text)
+	}
+}

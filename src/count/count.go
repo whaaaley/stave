@@ -19,9 +19,13 @@ var (
 	generated = regexp.MustCompile(`Code generated|@generated`)
 )
 
-func Lines(files []Text) int {
+// Project holds the files to count, and all Rust files, since one that is not counted may say that another is a test.
+type Project struct{ Chosen, Rust []Text }
+
+func Lines(project Project) int {
+	files := project.Chosen
 	sources := map[string]source{}
-	for _, file := range files {
+	for _, file := range append(files[:len(files):len(files)], project.Rust...) {
 		if path.Ext(file.Path) == ".rs" {
 			sources[file.Path] = parse(file.Body)
 		}
