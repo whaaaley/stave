@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://github.com/whaaaley/stave/actions/workflows/release.yaml"><img src="https://github.com/whaaaley/stave/actions/workflows/release.yaml/badge.svg" alt="Release"></a>
   <a href="https://pkg.go.dev/github.com/whaaaley/stave"><img src="https://pkg.go.dev/badge/github.com/whaaaley/stave.svg" alt="Go Reference"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/MIT-blue" alt="License: MIT"></a>
 </p>
 
 **Draws a project's charts from one data file.**
@@ -188,7 +188,7 @@ assets/
   results-size.svg  the lines-of-code chart above
 scripts/
   check             runs the lint, test and rule checks
-.github/workflows/  the checks, the file names, and the release of main after them
+.github/workflows/  the checks, and the release of main after them
 ```
 
 ## Testing instructions
@@ -196,14 +196,15 @@ scripts/
 Run each check from the repository's root:
 
 ```sh
-scripts/check lint       # gofmt, go vet for Linux, macOS and Windows, and the size chart
+scripts/check lint       # gofmt, go vet on each system, exhaustive, dogtag, and the size chart
 scripts/check test       # go test ./...
+scripts/check cov        # go test -cover ./..., each package's share
 scripts/check decisions  # canon's rules in .canon/
 scripts/check github     # the page on GitHub, with gh
 ```
 
 When `lint` names a chart, the numbers or the code changed since it was drawn: `go run . count` counts and draws again.
-[Dogtag](https://whaaaley.github.io/dogtag/) holds each name to Conventional Files, and `names.yaml` runs it on every push: `go run github.com/whaaaley/dogtag@v0.5.2`.
+[Dogtag](https://whaaaley.github.io/dogtag/) holds each name to Conventional Files, and `scripts/check lint` runs it: `go run github.com/whaaaley/dogtag@v0.5.2`.
 [Canon](https://github.com/whaaaley/canon) is a separate tool, and has to be installed.
 A GitHub page passes with a description of 115 to 140 characters, a website, at least five topics with `go` among them, and the three badges at the top of the README.
 
