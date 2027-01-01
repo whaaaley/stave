@@ -63,6 +63,7 @@ stave draw
 ## Background
 
 GitHub shows an SVG in a README as a picture. It runs no script in it and loads no data for it, so a chart there can't read its numbers when someone looks at it.
+
 A server could draw it on each visit, but then every README needs that server.
 Stave draws on your computer instead, and the picture is a file like any other: it works offline, and on every site that shows the README.
 
@@ -205,6 +206,7 @@ scripts/check github     # the page on GitHub, with gh
 
 When `lint` names a chart, the numbers or the code changed since it was drawn: `go run . count` counts and draws again.
 [Dogtag](https://whaaaley.github.io/dogtag/) holds each name to Conventional Files, and `scripts/check lint` runs it: `go run github.com/whaaaley/dogtag@v0.5.2`.
+
 [Canon](https://github.com/whaaaley/canon) is a separate tool, and has to be installed.
 A GitHub page passes with a description of 115 to 140 characters, a website, at least five topics with `go` among them, and the three badges at the top of the README.
 
